@@ -1,4 +1,4 @@
-const C='seerah-v1';
+const C='seerah-v2';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','three.min.js','manifest.webmanifest','icon-192.png'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('seerah-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // page: network first; everything else (voice, 3D library, fonts): cache first
